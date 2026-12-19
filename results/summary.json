@@ -1,0 +1,112 @@
+{
+  "machine": "x86_64, 4 CPU threads, no GPU",
+  "latency_batch1": {
+    "tfidf": {
+      "p50_ms": 0.4904539998733526,
+      "p95_ms": 0.6227633997241354
+    },
+    "lora": {
+      "p50_ms": 134.34109250010806,
+      "p95_ms": 201.0575946502058
+    }
+  },
+  "tfidf": {
+    "calibration": {
+      "temperature": 0.5982040955973771,
+      "test_accuracy": 0.8866883116883116,
+      "test_ece_before": 0.16820604191101218,
+      "test_ece_after": 0.010321920408637464,
+      "test_nll_before": 0.5820509791374207,
+      "test_nll_after": 0.4033138155937195
+    },
+    "cascade": {
+      "target_accuracy": 0.97,
+      "test": {
+        "threshold": 0.8806923627853394,
+        "test_coverage": 0.7438311688311688,
+        "test_selective_accuracy": 0.9773024879965081,
+        "test_small_only_accuracy": 0.8866883116883116,
+        "by_target": {
+          "0.95": {
+            "threshold": 0.7233697175979614,
+            "test_coverage": 0.8418831168831169,
+            "test_selective_accuracy": 0.956421133821828
+          },
+          "0.97": {
+            "threshold": 0.8806923627853394,
+            "test_coverage": 0.7438311688311688,
+            "test_selective_accuracy": 0.9773024879965081
+          },
+          "0.98": {
+            "threshold": 0.9448103308677673,
+            "test_coverage": 0.6516233766233767,
+            "test_selective_accuracy": 0.9875435974090683
+          },
+          "0.99": {
+            "threshold": 0.9901548624038696,
+            "test_coverage": 0.4457792207792208,
+            "test_selective_accuracy": 0.9963583394027676
+          }
+        }
+      },
+      "llm_sample": "not run: needs results/llm_zero_shot.jsonl (python -m src.baselines llm) and --in-price/--out-price"
+    }
+  },
+  "lora": {
+    "calibration": {
+      "temperature": 1.1105542109961837,
+      "test_accuracy": 0.9165584415584416,
+      "test_ece_before": 0.021019205760646177,
+      "test_ece_after": 0.013885212186482037,
+      "test_nll_before": 0.30621138215065,
+      "test_nll_after": 0.2985130548477173
+    },
+    "cascade": {
+      "target_accuracy": 0.97,
+      "test": {
+        "threshold": 0.7010043859481812,
+        "test_coverage": 0.9048701298701298,
+        "test_selective_accuracy": 0.9648367420165052,
+        "test_small_only_accuracy": 0.9165584415584416,
+        "by_target": {
+          "0.95": {
+            "threshold": 0.5330862998962402,
+            "test_coverage": 0.949025974025974,
+            "test_selective_accuracy": 0.9459459459459459
+          },
+          "0.97": {
+            "threshold": 0.7010043859481812,
+            "test_coverage": 0.9048701298701298,
+            "test_selective_accuracy": 0.9648367420165052
+          },
+          "0.98": {
+            "threshold": 0.7999398112297058,
+            "test_coverage": 0.8678571428571429,
+            "test_selective_accuracy": 0.9738121960344183
+          },
+          "0.99": {
+            "threshold": 0.8808741569519043,
+            "test_coverage": 0.824025974025974,
+            "test_selective_accuracy": 0.9791174152876281
+          }
+        }
+      },
+      "llm_sample": "not run: needs results/llm_zero_shot.jsonl (python -m src.baselines llm) and --in-price/--out-price"
+    },
+    "train": {
+      "base_model": "Qwen/Qwen3-0.6B-Base",
+      "train_minutes": 28.8,
+      "gpu": "cpu",
+      "args": {
+        "model": "Qwen/Qwen3-0.6B-Base",
+        "out": "results/lora",
+        "epochs": 2.0,
+        "lr": 0.0003,
+        "rank": 16,
+        "batch": 32,
+        "max_len": 48
+      }
+    }
+  },
+  "llm": "not run (no API key in the build environment)"
+}

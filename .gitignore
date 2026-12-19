@@ -1,0 +1,7 @@
+data/
+results/lora/checkpoints/
+__pycache__/
+.env
+*.pyc
+*.joblib
+venv/

@@ -1,0 +1,17 @@
+datasets>=3.0
+pandas
+numpy
+scipy
+scikit-learn
+matplotlib
+transformers>=5.0
+peft>=0.14
+accelerate
+torch
+google-genai
+fastapi
+uvicorn
+gradio
+joblib
+pytest
+httpx

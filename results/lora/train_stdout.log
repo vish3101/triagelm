@@ -1,0 +1,19 @@
+[transformers] [1mQwen3ForSequenceClassification LOAD REPORT[0m from: Qwen/Qwen3-0.6B-Base
+Key          | Status  | 
+-------------+---------+-
+score.weight | MISSING | 
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+Loaded Qwen/Qwen3-0.6B-Base
+trainable params: 4,666,368 || all params: 600,795,136 || trainable%: 0.7767
+  super().__init__(loader)
+                                               [A{'eval_loss': '0.3755', 'eval_accuracy': '0.8791', 'eval_runtime': '42.67', 'eval_samples_per_second': '23.46', 'eval_steps_per_second': '0.375', 'epoch': '1'}
+                                               [AWarning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/home/user/work/venv/lib/python3.13/site-packages/torch/utils/data/dataloader.py:758: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.
+  super().__init__(loader)
+                                               [A{'eval_loss': '0.2756', 'eval_accuracy': '0.9161', 'eval_runtime': '55.38', 'eval_samples_per_second': '18.08', 'eval_steps_per_second': '0.289', 'epoch': '2'}
+                                               [A                                                 {'train_runtime': '1727', 'train_samples_per_second': '10.43', 'train_steps_per_second': '0.327', 'train_loss': '0.9115', 'epoch': '2'}
+/home/user/work/venv/lib/python3.13/site-packages/torch/utils/data/dataloader.py:758: UserWarning: 'pin_memory' argument is set as true but no accelerator is found, then device pinned memory won't be used.
+  super().__init__(loader)
+val {'test_loss': 0.2756441533565521, 'test_accuracy': 0.916083916083916, 'test_runtime': 60.2142, 'test_samples_per_second': 16.624, 'test_steps_per_second': 0.266}
+test {'test_loss': 0.30621135234832764, 'test_accuracy': 0.9165584415584416, 'test_runtime': 95.4093, 'test_samples_per_second': 32.282, 'test_steps_per_second': 0.514}
