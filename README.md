@@ -60,11 +60,11 @@ python -m app.gradio_app         # demo at http://127.0.0.1:7860
 
 Training all three models takes many hours on a laptop CPU but well under an hour on Kaggle's free T4.
 
-1. `powershell -ExecutionPolicy Bypass -File scripts\make_kaggle_zip.ps1` builds `triagelm_kaggle.zip` (code + Hinglish data).
-2. On [kaggle.com](https://www.kaggle.com), verify your phone number (Settings), then **Datasets → New Dataset** and upload the zip.
-3. **Code → New Notebook → File → Import Notebook** and choose `notebooks/train_kaggle.ipynb`.
-4. **Add Input** → your dataset; **Session options** → Accelerator **GPU T4 x2**, Internet **On**.
-5. **Save Version → Save & Run All**. When it finishes, download `triagelm_results.zip` from **Output** and unzip it into the project folder.
+1. `python scripts/make_kaggle_zip.py` builds `triagelm_kaggle.zip` (code + Hinglish data).
+2. On [kaggle.com](https://www.kaggle.com), verify your phone number (Settings), then **Datasets â†’ New Dataset** and upload the zip.
+3. **Code â†’ New Notebook â†’ File â†’ Import Notebook** and choose `notebooks/train_kaggle.ipynb`.
+4. **Add Input** â†’ your dataset; **Session options** â†’ Accelerator **GPU T4 x2**, Internet **On**.
+5. **Save Version â†’ Save & Run All**. When it finishes, download `triagelm_results.zip` from **Output** and unzip it into the project folder.
 
 Command-line equivalent:
 
