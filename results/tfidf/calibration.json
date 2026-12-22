@@ -1,5 +1,5 @@
 {
-  "temperature": 0.5982040955973771,
+  "temperature": 0.5982040955216005,
   "test_accuracy": 0.8866883116883116,
   "test_ece_before": 0.16820604191101218,
   "test_ece_after": 0.010321920408637464,

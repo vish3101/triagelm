@@ -1,7 +1,10 @@
 data/
-results/lora/checkpoints/
+results/*/checkpoints/
 __pycache__/
 .env
 *.pyc
 *.joblib
 venv/
+triagelm_kaggle.zip
+triagelm_results.zip
+results/*.log

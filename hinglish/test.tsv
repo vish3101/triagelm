@@ -1,0 +1,232 @@
+category	text
+activate_my_card	naya card aaya hai isko activate kaise karu
+activate_my_card	card mil gaya par chalu nahi hua, activation ka process kya hai
+activate_my_card	mujhe apna card start karna hai pehli baar use karne se pehle
+age_limit	kya 16 saal ka bacha account khol sakta hai
+age_limit	account banane ke liye minimum umar kitni chahiye
+age_limit	meri beti 15 ki hai, kya uska account ban jayega
+apple_pay_or_google_pay	google pay mein card kaise add karu
+apple_pay_or_google_pay	kya aapka card apple pay pe chalta hai
+apple_pay_or_google_pay	mobile wallet se payment karna hai, apple pay support hai kya
+atm_support	kaunse atm pe main paise nikaal sakta hu
+atm_support	kya kisi bhi atm machine mein ye card chalega
+atm_support	paas mein atm kahan milega jahan card accept ho
+automatic_top_up	auto top up kaise on karte hai
+automatic_top_up	balance kam hote hi apne aap paise add ho jaye aisa setting hai kya
+automatic_top_up	automatic top-up band karna hai, kaise karu
+balance_not_updated_after_bank_transfer	bank transfer kiya tha par balance abhi tak update nahi hua
+balance_not_updated_after_bank_transfer	maine apne account se paise bheje the, app mein dikh hi nahi rahe
+balance_not_updated_after_bank_transfer	transfer complete bola par mera balance wahi ka wahi hai
+balance_not_updated_after_cheque_or_cash_deposit	cheque jama kiya tha balance mein abhi tak nahi aaya
+balance_not_updated_after_cheque_or_cash_deposit	cash deposit kiya kal, account mein reflect nahi ho raha
+balance_not_updated_after_cheque_or_cash_deposit	cheque ka paisa kab tak dikhega mere balance mein
+beneficiary_not_allowed	beneficiary add nahi ho raha, error aa raha hai
+beneficiary_not_allowed	jisko paise bhejne hai uska naam add karne nahi de raha app
+beneficiary_not_allowed	payee add karte waqt bol raha not allowed, kyun
+cancel_transfer	galti se transfer kar diya, cancel kar sakte ho kya
+cancel_transfer	abhi jo payment bheja usko rokna hai please
+cancel_transfer	transfer wapas lena hai, galat account mein chala gaya
+card_about_to_expire	mera card agle mahine expire ho raha hai, naya kab milega
+card_about_to_expire	card ki expiry date paas aa gayi hai kya karna padega
+card_about_to_expire	expire hone wale card ko renew kaise karu
+card_acceptance	kya ye card har dukaan pe chalega
+card_acceptance	kahan kahan ye card accept hota hai
+card_acceptance	shop wale ne bola card nahi lete, kya ye card sab jagah valid hai
+card_arrival	mera card abhi tak ghar nahi aaya
+card_arrival	card order kiye do hafte ho gaye, kahan hai mera card
+card_arrival	card ki delivery track kaise karu, abhi tak nahi pahucha
+card_delivery_estimate	card aane mein kitne din lagte hai
+card_delivery_estimate	naya card kab tak deliver hoga roughly
+card_delivery_estimate	card bhejne mein kitna time lagega india mein
+card_linking	app mein apna card link kaise karu
+card_linking	mila hua card account se jodna hai
+card_linking	card ko profile ke saath connect karna hai, option kahan hai
+card_not_working	mera card kaam nahi kar raha
+card_not_working	card swipe kiya par chal hi nahi raha
+card_not_working	card bilkul dead ho gaya hai kahin bhi use nahi ho raha
+card_payment_fee_charged	card se payment kiya to extra fee kaat li
+card_payment_fee_charged	shopping ki card se aur charge laga diya, ye kya hai
+card_payment_fee_charged	card payment pe fees kyun lagi mujhe
+card_payment_not_recognised	statement mein ek card payment hai jo maine kiya hi nahi
+card_payment_not_recognised	ye payment kiska hai mujhe pata nahi, maine nahi kiya
+card_payment_not_recognised	ek anjaan dukaan ka payment dikha raha hai mere card pe
+card_payment_wrong_exchange_rate	foreign mein card se payment kiya, rate galat laga
+card_payment_wrong_exchange_rate	videsh mein kharida, exchange rate bahut kharab diya card pe
+card_payment_wrong_exchange_rate	card payment ka conversion rate sahi nahi lagaya aapne
+card_swallowed	atm ne mera card andar hi rakh liya
+card_swallowed	machine mein card atak gaya bahar nahi aaya
+card_swallowed	atm card kha gaya ab kya karu
+cash_withdrawal_charge	atm se paise nikale to charge kyun laga
+cash_withdrawal_charge	cash withdrawal pe kitna fee lagta hai
+cash_withdrawal_charge	paise nikalne pe extra kat gaya account se
+cash_withdrawal_not_recognised	maine ye cash nahi nikala par statement mein dikh raha hai
+cash_withdrawal_not_recognised	atm se kisi ne paise nikale jo maine nahi kiye
+cash_withdrawal_not_recognised	ek withdrawal hai jiske baare mein mujhe kuch nahi pata
+change_pin	pin badalna hai mujhe
+change_pin	card ka pin change kaise karte hai
+change_pin	naya pin set karna hai purana yaad hai
+compromised_card	lagta hai mere card ki details chori ho gayi
+compromised_card	kisi ne mera card number hack kar liya shayad
+compromised_card	card ki info leak ho gayi hai, kya karu safe rehne ke liye
+contactless_not_working	tap karke payment nahi ho raha
+contactless_not_working	contactless kaam nahi kar raha, pin daalna padta hai har baar
+contactless_not_working	card tap karne pe machine kuch nahi padhti
+country_support	kya aap dubai mein service dete ho
+country_support	kaunse countries mein ye account khol sakte hai
+country_support	main nepal mein rehta hu, kya mujhe account milega
+declined_card_payment	card payment decline ho gaya
+declined_card_payment	dukaan pe card reject ho gaya, paise to the account mein
+declined_card_payment	online shopping mein card se payment fail ho raha decline bol raha
+declined_cash_withdrawal	atm ne paise dene se mana kar diya
+declined_cash_withdrawal	cash nikalne gaya to declined aa gaya
+declined_cash_withdrawal	withdrawal reject kyun hua, balance to tha
+declined_transfer	mera transfer decline ho gaya
+declined_transfer	paise bhejne ki koshish ki par transfer reject ho gaya
+declined_transfer	bank transfer fail hua declined dikha raha hai kyun
+direct_debit_payment_not_recognised	ek direct debit kata hai jo maine setup nahi kiya
+direct_debit_payment_not_recognised	account se auto debit hua, mujhe pata hi nahi kiska hai
+direct_debit_payment_not_recognised	ye direct debit kahan se aaya maine approve nahi kiya
+disposable_card_limits	disposable card kitni baar use kar sakte hai
+disposable_card_limits	ek baar wale virtual card ki limit kya hai
+disposable_card_limits	disposable card se kitne transactions ho sakte hai
+edit_personal_details	mera address badalna hai profile mein
+edit_personal_details	naam ki spelling galat hai, theek kaise karu
+edit_personal_details	phone number update karna hai account mein
+exchange_charge	currency exchange karne pe kitna charge lagta hai
+exchange_charge	paise convert kiye to fees kyun kati
+exchange_charge	exchange karne ka extra charge kitna hai
+exchange_rate	aaj dollar ka rate kya hai aapke paas
+exchange_rate	euro to rupee exchange rate kitna de rahe ho
+exchange_rate	aap kaunsa exchange rate use karte ho
+exchange_via_app	app se currency kaise badlu
+exchange_via_app	kya app mein hi dollar mein convert kar sakta hu
+exchange_via_app	app ke andar paise exchange karne ka option hai kya
+extra_charge_on_statement	statement mein ek extra charge hai samajh nahi aa raha
+extra_charge_on_statement	mere account mein faltu ka charge laga hai
+extra_charge_on_statement	bill mein ek chhota sa extra amount kata hai kyun
+failed_transfer	transfer fail ho gaya
+failed_transfer	paise bheje the par transaction failed aa gaya
+failed_transfer	mera payment beech mein hi fail ho gaya kya hua
+fiat_currency_support	kaunsi currencies hold kar sakte hai account mein
+fiat_currency_support	kya rupee aur dollar dono rakh sakta hu
+fiat_currency_support	aap kitni currencies support karte ho
+get_disposable_virtual_card	ek baar use hone wala card kaise banau
+get_disposable_virtual_card	disposable virtual card chahiye online shopping ke liye
+get_disposable_virtual_card	single use card kahan se milega app mein
+get_physical_card	asli plastic card kaise milega
+get_physical_card	mujhe physical card chahiye virtual nahi
+get_physical_card	haath mein rakhne wala card kaise mangwau
+getting_spare_card	ek aur card chahiye extra
+getting_spare_card	kya mujhe dusra card mil sakta hai backup ke liye
+getting_spare_card	spare card order kar sakte hai kya
+getting_virtual_card	virtual card kaise banaye
+getting_virtual_card	online use ke liye virtual card chahiye
+getting_virtual_card	app mein digital card kaise milega
+lost_or_stolen_card	mera card kho gaya
+lost_or_stolen_card	kisi ne mera card chura liya, block karo
+lost_or_stolen_card	card gir gaya kahin mil nahi raha
+lost_or_stolen_phone	mera phone chori ho gaya jisme app tha
+lost_or_stolen_phone	phone kho gaya, account safe kaise rakhu
+lost_or_stolen_phone	mobile gum ho gaya, app login band karo
+order_physical_card	physical card order karna hai
+order_physical_card	card mangwana hai ghar pe
+order_physical_card	naya card ka order kaise du
+passcode_forgotten	app ka passcode bhool gaya
+passcode_forgotten	login code yaad nahi aa raha
+passcode_forgotten	passcode reset kaise karu bhool gaya hu
+pending_card_payment	card payment abhi tak pending dikha raha hai
+pending_card_payment	dukaan pe payment kiya par status pending hai
+pending_card_payment	mera card transaction kab complete hoga pending hai
+pending_cash_withdrawal	atm withdrawal pending kyun dikha raha
+pending_cash_withdrawal	cash nikal liya par app mein abhi bhi pending hai
+pending_cash_withdrawal	withdrawal ka status pending se change nahi ho raha
+pending_top_up	top up pending mein atka hai
+pending_top_up	paise add kiye par abhi tak pending hai
+pending_top_up	mera top up process kyun nahi ho raha pending hai
+pending_transfer	transfer pending hai abhi tak
+pending_transfer	paise bheje kal par status pending dikha raha hai
+pending_transfer	mera transfer kab jayega pending mein hai
+pin_blocked	pin galat daala teen baar ab block ho gaya
+pin_blocked	mera pin lock ho gaya hai unblock karo
+pin_blocked	card ka pin blocked aa raha hai
+receiving_money	mujhe kisi se paise mangwane hai kaise
+receiving_money	account mein paise receive kaise karu
+receiving_money	dost ko mujhe paise bhejne hai, details kya du
+Refund_not_showing_up	refund abhi tak account mein nahi aaya
+Refund_not_showing_up	dukaan ne refund kar diya bola par mujhe nahi mila
+Refund_not_showing_up	return kiya tha uska paisa wapas nahi dikh raha
+request_refund	mujhe refund chahiye
+request_refund	paise wapas kaise milenge, refund karna hai
+request_refund	kharida hua cancel kiya, refund request kaise du
+reverted_card_payment?	card payment wapas ulta ho gaya kyun
+reverted_card_payment?	payment hua tha phir revert ho gaya
+reverted_card_payment?	mera card transaction reverse kyun ho gaya
+supported_cards_and_currencies	kaunse cards se top up kar sakte hai
+supported_cards_and_currencies	kya aap rupay card support karte ho
+supported_cards_and_currencies	konse card aur currency chalte hai aapke yahan
+terminate_account	mujhe apna account band karna hai
+terminate_account	account delete kaise karu permanently
+terminate_account	ab ye account nahi chahiye, close kar do
+top_up_by_bank_transfer_charge	bank transfer se top up karne pe fees hai kya
+top_up_by_bank_transfer_charge	bank se paise daale to charge laga kya
+top_up_by_bank_transfer_charge	transfer se top up free hai ya paisa lagta hai
+top_up_by_card_charge	card se top up karne pe kitna charge hai
+top_up_by_card_charge	debit card se paise daale to fee kati
+top_up_by_card_charge	card top up pe extra kyun laga
+top_up_by_cash_or_cheque	cash se top up kar sakte hai kya
+top_up_by_cash_or_cheque	cheque daal ke account bhar sakta hu
+top_up_by_cash_or_cheque	nakad paise jama karke top up kaise karu
+top_up_failed	top up fail ho gaya
+top_up_failed	paise add nahi hue error aaya
+top_up_failed	account mein top up nahi ho raha baar baar fail
+top_up_limits	maximum kitna top up kar sakte hai
+top_up_limits	top up ki limit kya hai ek din mein
+top_up_limits	kitne paise tak daal sakte hai account mein
+top_up_reverted	top up hua tha phir wapas chala gaya
+top_up_reverted	paise add hue the par revert ho gaye
+top_up_reverted	mera top up cancel hoke wapas kyun gaya
+topping_up_by_card	card se paise kaise daalu
+topping_up_by_card	debit card se account top up karna hai
+topping_up_by_card	card use karke balance kaise badhau
+transaction_charged_twice	ek hi cheez ke liye do baar paise kat gaye
+transaction_charged_twice	payment double ho gaya
+transaction_charged_twice	mere card se same amount do baar deduct hua
+transfer_fee_charged	transfer karne pe fees kyun kati
+transfer_fee_charged	paise bheje to extra charge laga
+transfer_fee_charged	bank transfer pe kitna charge lagaya aapne
+transfer_into_account	apne account mein paise kaise transfer karu
+transfer_into_account	dusre bank se yahan paise kaise laau
+transfer_into_account	account mein fund daalne ke liye bank details kya hai
+transfer_not_received_by_recipient	jisko paise bheje usko mile hi nahi
+transfer_not_received_by_recipient	transfer ho gaya par samne wale ke account mein nahi aaya
+transfer_not_received_by_recipient	mere bhai ko paisa nahi pahucha abhi tak
+transfer_timing	transfer mein kitna time lagta hai
+transfer_timing	paise pahuchne mein kitne din lagenge
+transfer_timing	international transfer kab tak pahuchega
+unable_to_verify_identity	identity verify nahi ho rahi
+unable_to_verify_identity	kyc fail ho raha hai baar baar
+unable_to_verify_identity	mera verification complete nahi ho pa raha
+verify_my_identity	apni identity kaise verify karu
+verify_my_identity	kyc ke liye kya documents chahiye
+verify_my_identity	verification process kya hai
+verify_source_of_funds	paise kahan se aaye ye kaise prove karu
+verify_source_of_funds	source of funds ke liye kya proof dena hoga
+verify_source_of_funds	aap pooch rahe ho income ka source, kya bheju
+verify_top_up	top up verify karne ko bol raha hai kyun
+verify_top_up	card top up ke liye verification code kahan milega
+verify_top_up	top up confirm karne ke liye kya karna hai
+virtual_card_not_working	virtual card kaam nahi kar raha
+virtual_card_not_working	online payment mein virtual card reject ho raha
+virtual_card_not_working	mera digital card chal nahi raha
+visa_or_mastercard	ye card visa hai ya mastercard
+visa_or_mastercard	aap kaunsa card dete ho visa ya master
+visa_or_mastercard	card kis network ka hai
+why_verify_identity	identity verify karna kyun zaroori hai
+why_verify_identity	kyc kyun maang rahe ho
+why_verify_identity	mujhe verification kyun karna padega
+wrong_amount_of_cash_received	atm se kam paise nikle
+wrong_amount_of_cash_received	machine ne poore paise nahi diye par account se pura kata
+wrong_amount_of_cash_received	2000 nikale par sirf 1500 mile
+wrong_exchange_rate_for_cash_withdrawal	videsh mein atm se paise nikale rate galat laga
+wrong_exchange_rate_for_cash_withdrawal	cash withdrawal pe exchange rate bahut zyada lagaya
+wrong_exchange_rate_for_cash_withdrawal	bahar atm use kiya conversion rate sahi nahi tha

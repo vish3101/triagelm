@@ -69,6 +69,33 @@ def load_splits(data_dir: Path = DATA_DIR) -> dict[str, pd.DataFrame]:
     return {k: v.reset_index(drop=True) for k, v in splits.items()}
 
 
+HINGLISH_DIR = Path("hinglish")
+
+
+def load_hinglish(data_dir: Path = HINGLISH_DIR) -> dict[str, pd.DataFrame]:
+    """Hand-written romanized Hindi-English messages for the same 77 intents.
+
+    hinglish/train.tsv (about 12 per intent) is split into train and a 2-per-intent
+    validation set; hinglish/test.tsv (3 per intent) was written separately, and any
+    training message too close to a test message was removed, so test stays held out.
+    """
+    names = label_names()
+    train_full = _clean(pd.read_csv(data_dir / "train.tsv", sep="\t"), names)
+    test = _clean(pd.read_csv(data_dir / "test.tsv", sep="\t"), names)
+    train, val = train_test_split(train_full, test_size=2 * len(names), stratify=train_full["label"],
+                                  random_state=SEED)
+    return {"train": train.reset_index(drop=True), "val": val.reset_index(drop=True),
+            "test": test.reset_index(drop=True)}
+
+
+def load_splits_with_hinglish() -> dict[str, pd.DataFrame]:
+    """Banking77 train/val plus Hinglish train/val. Test stays English Banking77 (Hinglish test is separate)."""
+    en, hi = load_splits(), load_hinglish()
+    return {"train": pd.concat([en["train"], hi["train"]], ignore_index=True),
+            "val": pd.concat([en["val"], hi["val"]], ignore_index=True),
+            "test": en["test"]}
+
+
 if __name__ == "__main__":
     argparse.ArgumentParser(description=__doc__).parse_args()
     splits = load_splits()

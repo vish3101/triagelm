@@ -1,18 +1,31 @@
 {
-  "machine": "x86_64, 4 CPU threads, no GPU",
+  "machine": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel, 4 CPU threads, no GPU",
   "latency_batch1": {
     "tfidf": {
-      "p50_ms": 0.4904539998733526,
-      "p95_ms": 0.6227633997241354
+      "p50_ms": 1.4933999991626479,
+      "p95_ms": 2.2647799916740037
     },
     "lora": {
-      "p50_ms": 134.34109250010806,
-      "p95_ms": 201.0575946502058
+      "p50_ms": 334.43410000472795,
+      "p95_ms": 548.4170600037029
+    },
+    "qwen_hinglish": {
+      "p50_ms": 276.8765000073472,
+      "p95_ms": 509.38506500606303
+    },
+    "modernbert": {
+      "p50_ms": 80.31169999594567,
+      "p95_ms": 127.70621500530974
+    },
+    "mmbert": {
+      "p50_ms": 42.0144999952754,
+      "p95_ms": 65.79805500368819
     }
   },
+  "llm": "not run (needs GEMINI_API_KEY)",
   "tfidf": {
     "calibration": {
-      "temperature": 0.5982040955973771,
+      "temperature": 0.5982040955216005,
       "test_accuracy": 0.8866883116883116,
       "test_ece_before": 0.16820604191101218,
       "test_ece_after": 0.010321920408637464,
@@ -50,6 +63,15 @@
         }
       },
       "llm_sample": "not run: needs results/llm_zero_shot.jsonl (python -m src.baselines llm) and --in-price/--out-price"
+    },
+    "hinglish": {
+      "n": 231,
+      "accuracy": 0.5064935064935064,
+      "ece": 0.22541527544204787,
+      "threshold_97": 0.8806923627853394,
+      "coverage_at_97_threshold": 0.44155844155844154,
+      "accuracy_on_kept": 0.7843137254901961,
+      "english_test_accuracy": 0.8866883116883116
     }
   },
   "lora": {
@@ -93,6 +115,15 @@
       },
       "llm_sample": "not run: needs results/llm_zero_shot.jsonl (python -m src.baselines llm) and --in-price/--out-price"
     },
+    "hinglish": {
+      "n": 231,
+      "accuracy": 0.3852813852813853,
+      "ece": 0.19207649403836308,
+      "threshold_97": 0.7010043859481812,
+      "coverage_at_97_threshold": 0.3463203463203463,
+      "accuracy_on_kept": 0.725,
+      "english_test_accuracy": 0.9165584415584416
+    },
     "train": {
       "base_model": "Qwen/Qwen3-0.6B-Base",
       "train_minutes": 28.8,
@@ -108,5 +139,203 @@
       }
     }
   },
-  "llm": "not run (no API key in the build environment)"
+  "qwen_hinglish": {
+    "calibration": {
+      "temperature": 1.1492932618269438,
+      "test_accuracy": 0.9314935064935065,
+      "test_ece_before": 0.013180575771378192,
+      "test_ece_after": 0.012773907373284373,
+      "test_nll_before": 0.27804192900657654,
+      "test_nll_after": 0.27229490876197815
+    },
+    "cascade": {
+      "target_accuracy": 0.97,
+      "test": {
+        "threshold": 0.7539815306663513,
+        "test_coverage": 0.8866883116883116,
+        "test_selective_accuracy": 0.9721713658000732,
+        "test_small_only_accuracy": 0.9314935064935065,
+        "by_target": {
+          "0.95": {
+            "threshold": 0.6451820731163025,
+            "test_coverage": 0.9227272727272727,
+            "test_selective_accuracy": 0.9634060520760028
+          },
+          "0.97": {
+            "threshold": 0.7539815306663513,
+            "test_coverage": 0.8866883116883116,
+            "test_selective_accuracy": 0.9721713658000732
+          },
+          "0.98": {
+            "threshold": 0.8592178821563721,
+            "test_coverage": 0.8344155844155844,
+            "test_selective_accuracy": 0.9813229571984435
+          },
+          "0.99": {
+            "threshold": 0.9124318361282349,
+            "test_coverage": 0.7886363636363637,
+            "test_selective_accuracy": 0.986002470152326
+          }
+        }
+      },
+      "llm_sample": "not run: needs results/llm_zero_shot.jsonl (python -m src.baselines llm) and --in-price/--out-price"
+    },
+    "hinglish": {
+      "n": 231,
+      "accuracy": 0.7922077922077922,
+      "ece": 0.07305671455282153,
+      "threshold_97": 0.7539815306663513,
+      "coverage_at_97_threshold": 0.6233766233766234,
+      "accuracy_on_kept": 0.9652777777777778,
+      "english_test_accuracy": 0.9314935064935065
+    },
+    "train": {
+      "base_model": "Qwen/Qwen3-0.6B-Base",
+      "train_minutes": 861.9,
+      "gpu": "cpu",
+      "args": {
+        "model": "Qwen/Qwen3-0.6B-Base",
+        "out": "results/qwen_hinglish",
+        "epochs": 2.0,
+        "lr": 0.0003,
+        "rank": 16,
+        "batch": 32,
+        "max_len": 48,
+        "hinglish": true,
+        "resume": true
+      }
+    }
+  },
+  "modernbert": {
+    "calibration": {
+      "temperature": 1.2975110159645094,
+      "test_accuracy": 0.9324675324675324,
+      "test_ece_before": 0.02112121386574458,
+      "test_ece_after": 0.007979835037674184,
+      "test_nll_before": 0.2689456343650818,
+      "test_nll_after": 0.2513161897659302
+    },
+    "cascade": {
+      "target_accuracy": 0.97,
+      "test": {
+        "threshold": 0.7605952024459839,
+        "test_coverage": 0.8974025974025974,
+        "test_selective_accuracy": 0.9750361794500724,
+        "test_small_only_accuracy": 0.9324675324675324,
+        "by_target": {
+          "0.95": {
+            "threshold": 0.5819966793060303,
+            "test_coverage": 0.9448051948051948,
+            "test_selective_accuracy": 0.9611683848797251
+          },
+          "0.97": {
+            "threshold": 0.7605952024459839,
+            "test_coverage": 0.8974025974025974,
+            "test_selective_accuracy": 0.9750361794500724
+          },
+          "0.98": {
+            "threshold": 0.8329352736473083,
+            "test_coverage": 0.8642857142857143,
+            "test_selective_accuracy": 0.9819684447783621
+          },
+          "0.99": {
+            "threshold": 0.9068573117256165,
+            "test_coverage": 0.8175324675324676,
+            "test_selective_accuracy": 0.9857029388403494
+          }
+        }
+      },
+      "llm_sample": "not run: needs results/llm_zero_shot.jsonl (python -m src.baselines llm) and --in-price/--out-price"
+    },
+    "hinglish": {
+      "n": 231,
+      "accuracy": 0.8181818181818182,
+      "ece": 0.0859016992829063,
+      "threshold_97": 0.7605952024459839,
+      "coverage_at_97_threshold": 0.6103896103896104,
+      "accuracy_on_kept": 0.9716312056737588,
+      "english_test_accuracy": 0.9324675324675324
+    },
+    "train": {
+      "base_model": "answerdotai/ModernBERT-base",
+      "train_minutes": 59.4,
+      "gpu": "cpu",
+      "args": {
+        "model": "answerdotai/ModernBERT-base",
+        "out": "results/modernbert",
+        "epochs": 3.0,
+        "lr": 0.0005,
+        "rank": 16,
+        "batch": 32,
+        "max_len": 48,
+        "hinglish": true
+      }
+    }
+  },
+  "mmbert": {
+    "calibration": {
+      "temperature": 1.6356192838893024,
+      "test_accuracy": 0.925974025974026,
+      "test_ece_before": 0.036424231413122926,
+      "test_ece_after": 0.012136407428747616,
+      "test_nll_before": 0.32309550046920776,
+      "test_nll_after": 0.2691086530685425
+    },
+    "cascade": {
+      "target_accuracy": 0.97,
+      "test": {
+        "threshold": 0.6897388696670532,
+        "test_coverage": 0.9071428571428571,
+        "test_selective_accuracy": 0.9677881173944166,
+        "test_small_only_accuracy": 0.925974025974026,
+        "by_target": {
+          "0.95": {
+            "threshold": 0.5901657342910767,
+            "test_coverage": 0.9340909090909091,
+            "test_selective_accuracy": 0.9600278067431353
+          },
+          "0.97": {
+            "threshold": 0.6897388696670532,
+            "test_coverage": 0.9071428571428571,
+            "test_selective_accuracy": 0.9677881173944166
+          },
+          "0.98": {
+            "threshold": 0.7761837244033813,
+            "test_coverage": 0.8792207792207792,
+            "test_selective_accuracy": 0.9756277695716395
+          },
+          "0.99": {
+            "threshold": 0.9103684425354004,
+            "test_coverage": 0.7892857142857143,
+            "test_selective_accuracy": 0.9880707527766351
+          }
+        }
+      },
+      "llm_sample": "not run: needs results/llm_zero_shot.jsonl (python -m src.baselines llm) and --in-price/--out-price"
+    },
+    "hinglish": {
+      "n": 231,
+      "accuracy": 0.9090909090909091,
+      "ece": 0.058497881541004444,
+      "threshold_97": 0.6897388696670532,
+      "coverage_at_97_threshold": 0.8181818181818182,
+      "accuracy_on_kept": 0.9682539682539683,
+      "english_test_accuracy": 0.925974025974026
+    },
+    "train": {
+      "base_model": "jhu-clsp/mmBERT-small",
+      "train_minutes": 31.5,
+      "gpu": "cpu",
+      "args": {
+        "model": "jhu-clsp/mmBERT-small",
+        "out": "results/mmbert",
+        "epochs": 3.0,
+        "lr": 0.0005,
+        "rank": 16,
+        "batch": 32,
+        "max_len": 48,
+        "hinglish": true
+      }
+    }
+  }
 }

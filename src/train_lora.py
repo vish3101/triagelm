@@ -1,7 +1,7 @@
-"""LoRA fine-tune of a small Qwen base model with a classification head.
+"""LoRA fine-tune of a small pretrained model (Qwen3, ModernBERT, mmBERT) with a classification head.
 
-Runs on CPU (the reported run: 4 cores, 2 epochs, see results/lora/train_log.json)
-or much faster on a free Colab/Kaggle T4. See notebooks/train_lora_colab.ipynb.
+Runs on a laptop CPU (slow, see results/*/train_log.json) or much faster on a
+free Kaggle T4: see notebooks/train_kaggle.ipynb.
 
 Why a classification head instead of generating the label as text?
 - One forward pass gives a probability for every one of the 77 intents.
@@ -31,12 +31,14 @@ from transformers import (
     TrainingArguments,
 )
 
-from src.data import load_splits
+from src.data import load_splits, load_splits_with_hinglish
 
-# Default base model. Qwen3.5-0.8B-Base was the first plan, but its config is
-# Qwen3_5ForConditionalGeneration (an image + text model) with no ready-made
-# sequence-classification class, so Qwen3-0.6B-Base (a plain text LM) is used.
-# Any HF model id works with --model, e.g. an encoder such as answerdotai/ModernBERT-base.
+# Default base model when --model is not given. Qwen3-0.6B-Base is a plain text LM;
+# Qwen3.5-0.8B is an image + text model without a sequence-classification class.
+# Models used in this project:
+#   Qwen/Qwen3-0.6B-Base         600M, decoder              (results/lora, results/qwen_hinglish)
+#   answerdotai/ModernBERT-base  149M, English encoder      (results/modernbert)
+#   jhu-clsp/mmBERT-small        141M, multilingual encoder (results/mmbert)
 CANDIDATES = ["Qwen/Qwen3-0.6B-Base"]
 NUM_LABELS = 77
 
@@ -70,22 +72,33 @@ def main():
     ap.add_argument("--rank", type=int, default=16)
     ap.add_argument("--batch", type=int, default=32)
     ap.add_argument("--max-len", type=int, default=48)  # median message is 11 tokens; 48 covers ~98.5%
+    ap.add_argument("--hinglish", action="store_true",
+                    help="add hinglish/train.tsv to train and validation (test stays English Banking77)")
+    ap.add_argument("--resume", action="store_true",
+                    help="continue from the last checkpoint in --out/checkpoints (after a crash or reboot)")
     a = ap.parse_args()
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
 
     model_name, tok, model = load_model(a.model)
+    if model.config.model_type == "modernbert":
+        # ModernBERT / mmBERT: fused attention (Wqkv, Wo) and MLP (Wi, Wo); "head" is the dense+norm
+        # layer before the classifier, trained in full like the classifier itself.
+        targets, extra_modules = ["Wqkv", "Wo", "Wi"], ["head"]
+    else:  # Qwen-style decoders
+        targets, extra_modules = ["q_proj", "k_proj", "v_proj", "o_proj"], None
     lora = LoraConfig(
         task_type="SEQ_CLS",
         r=a.rank,
         lora_alpha=2 * a.rank,
         lora_dropout=0.05,
-        target_modules=["q_proj", "k_proj", "v_proj", "o_proj"],
+        target_modules=targets,
+        modules_to_save=extra_modules,
     )
     model = get_peft_model(model, lora)  # SEQ_CLS keeps the new head ("score") trainable
     model.print_trainable_parameters()
 
-    s = load_splits()
+    s = load_splits_with_hinglish() if a.hinglish else load_splits()
 
     def to_ds(df):
         ds = Dataset.from_pandas(df[["text", "label"]].rename(columns={"label": "labels"}))
@@ -119,7 +132,7 @@ def main():
     trainer = Trainer(model=model, args=args, train_dataset=train, eval_dataset=val,
                       data_collator=DataCollatorWithPadding(tok), compute_metrics=compute_metrics)
     t0 = time.time()
-    trainer.train()
+    trainer.train(resume_from_checkpoint=True if a.resume else None)  # train_minutes then covers only the resumed part
     train_minutes = (time.time() - t0) / 60
 
     # transformers 5 applies the length-grouped (shuffled) sampler to evaluation too, which
