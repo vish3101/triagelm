@@ -29,6 +29,16 @@ The last three rows were trained on Banking77 plus 910 Hinglish messages. "Kept 
 
 ![Coverage comparison](results/coverage_comparison.png)
 
+**Reproduced on a GPU.** All three LoRA models were retrained from scratch on Kaggle's free Tesla T4 with the same settings ([notebook](notebooks/train_kaggle.ipynb), scores and charts in [results/kaggle_run](results/kaggle_run)). Training took about 2 minutes per model there, against hours on the laptop CPU. A second run lands within about a point of the first, which is the normal run-to-run spread:
+
+| Model | English, laptop → Kaggle | Hinglish, laptop → Kaggle | Kept at 97%, laptop → Kaggle (correct on kept) |
+| --- | --- | --- | --- |
+| Qwen3-0.6B + LoRA | 93.1% → 92.3% | 79.2% → 79.7% | 88.7% → 88.5% (97.4%) |
+| ModernBERT-base + LoRA | 93.2% → 93.1% | 81.8% → 83.5% | 89.7% → 90.5% (97.2%) |
+| mmBERT-small + LoRA | 92.6% → 91.9% | 90.9% → 92.6% | 90.7% → 85.1% (97.8%) |
+
+The ranking does not change: mmBERT is best on Hinglish, ModernBERT is best on English. mmBERT's threshold came out stricter on the Kaggle run (0.82 vs 0.69), so it kept fewer messages but got more of them right. The demo and the table above use the laptop run.
+
 For context, published full fine-tunes reach 93.7% (BERT) and 94.35% (ConvFiT) on Banking77 English ([ConvFiT, Table 2](https://arxiv.org/pdf/2109.10126)). These runs train under 3% of the weights for 2-3 CPU epochs.
 
 ## How it works
@@ -61,10 +71,10 @@ python -m app.gradio_app         # demo at http://127.0.0.1:7860
 Training all three models takes many hours on a laptop CPU but well under an hour on Kaggle's free T4.
 
 1. `python scripts/make_kaggle_zip.py` builds `triagelm_kaggle.zip` (code + Hinglish data).
-2. On [kaggle.com](https://www.kaggle.com), verify your phone number (Settings), then **Datasets â†’ New Dataset** and upload the zip.
-3. **Code â†’ New Notebook â†’ File â†’ Import Notebook** and choose `notebooks/train_kaggle.ipynb`.
-4. **Add Input** â†’ your dataset; **Session options** â†’ Accelerator **GPU T4 x2**, Internet **On**.
-5. **Save Version â†’ Save & Run All**. When it finishes, download `triagelm_results.zip` from **Output** and unzip it into the project folder.
+2. On [kaggle.com](https://www.kaggle.com), verify your phone number (Settings), then **Datasets → New Dataset** and upload the zip.
+3. **Code → New Notebook → File → Import Notebook** and choose `notebooks/train_kaggle.ipynb`.
+4. **Add Input** → your dataset; **Session options** → Accelerator **GPU T4 x2**, Internet **On**.
+5. **Save Version → Save & Run All**. When it finishes, download `triagelm_results.zip` from **Output** and unzip it into the project folder.
 
 Command-line equivalent:
 
@@ -105,7 +115,7 @@ curl -X POST localhost:8000/classify -H 'content-type: application/json' -d '{"t
 - The Hinglish data is small and hand-written by one person, so the test set shares a writing style with the training set; real customer Hinglish is messier (spelling, slang, longer messages). Treat 90.9% as optimistic.
 - Romanized Hinglish only; no Devanagari script yet.
 - English thresholds are fitted on about 1,150 validation messages; at the 97% target the models land between 96.5% and 97.5% on test.
-- One seed, no hyperparameter search. The Qwen + Hinglish run was interrupted and resumed from its epoch-1 checkpoint, so its training time is not comparable.
+- No hyperparameter search, and only two runs per model (laptop CPU and Kaggle GPU), so error bars are rough. The Qwen + Hinglish run was interrupted and resumed from its epoch-1 checkpoint, so its training time is not comparable.
 - No drift monitoring yet.
 
 ## Roadmap

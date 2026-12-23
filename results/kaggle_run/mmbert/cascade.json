@@ -1,0 +1,32 @@
+{
+  "target_accuracy": 0.97,
+  "test": {
+    "threshold": 0.8189167976379395,
+    "test_coverage": 0.8512987012987013,
+    "test_selective_accuracy": 0.9778794813119756,
+    "test_small_only_accuracy": 0.9191558441558442,
+    "by_target": {
+      "0.95": {
+        "threshold": 0.6080982089042664,
+        "test_coverage": 0.9233766233766234,
+        "test_selective_accuracy": 0.9592123769338959
+      },
+      "0.97": {
+        "threshold": 0.8189167976379395,
+        "test_coverage": 0.8512987012987013,
+        "test_selective_accuracy": 0.9778794813119756
+      },
+      "0.98": {
+        "threshold": 0.8971506357192993,
+        "test_coverage": 0.7938311688311688,
+        "test_selective_accuracy": 0.9852760736196319
+      },
+      "0.99": {
+        "threshold": 0.9517461657524109,
+        "test_coverage": 0.7071428571428572,
+        "test_selective_accuracy": 0.9908172635445363
+      }
+    }
+  },
+  "llm_sample": "not run: needs results/llm_zero_shot.jsonl (python -m src.baselines llm) and --in-price/--out-price"
+}

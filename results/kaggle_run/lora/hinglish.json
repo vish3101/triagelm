@@ -1,0 +1,9 @@
+{
+  "n": 231,
+  "accuracy": 0.3852813852813853,
+  "ece": 0.19207632431994268,
+  "threshold_97": 0.7010043859481812,
+  "coverage_at_97_threshold": 0.3463203463203463,
+  "accuracy_on_kept": 0.725,
+  "english_test_accuracy": 0.9165584415584416
+}
