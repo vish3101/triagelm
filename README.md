@@ -138,3 +138,12 @@ curl -X POST localhost:8000/classify -H 'content-type: application/json' -d '{"t
 - Run the Gemini zero-shot baseline and the full cascade cost comparison
 - An Indian banking/insurance intent set
 - Drift detection on the confidence distribution
+
+## Future work
+
+Ideas for where this project could go next, kept simple on purpose:
+
+- **Fix Hinglish phrases like "fas gaya" being sent to the wrong intent.** Add 100-200 more Hinglish training examples for the confused intents (card_swallowed, card_not_working, declined_card_payment) and retrain on Kaggle.
+- **Add a Devanagari (Hindi script) test set.** Translate ~300 test messages to Devanagari, evaluate all three models, and add a column to the results table.
+- **Compare against a zero-shot LLM baseline.** Send the Banking77 test set to a hosted LLM with the list of 77 intents and measure accuracy, cost and latency.
+- **Deploy the demo to Hugging Face Spaces.** Push mmBERT-small (the default model) to a free CPU Space so anyone can try it from the README.
