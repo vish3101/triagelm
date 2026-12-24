@@ -6,6 +6,20 @@ TriageLM fine-tunes three open-source models with LoRA to classify 77 banking in
 
 Every number below comes from a real run whose outputs are in `results/`. All models were trained on a laptop CPU (Intel i5-1235U, 8 GB RAM, no GPU).
 
+## See it in action
+
+![TriageLM demo](docs/images/triagelm_demo.gif)
+
+*The Gradio demo running locally with mmBERT-small: an English and a Hinglish message, each classified with its confidence and routing decision.*
+
+| Classify | Compare all models | Scoreboard |
+| --- | --- | --- |
+| ![Classify tab](docs/images/triagelm_classify.png) | ![Compare tab](docs/images/triagelm_compare.png) | ![Scoreboard tab](docs/images/triagelm_scoreboard.png) |
+
+In the compare screenshot the Qwen rows show 4-5 s because the laptop (8 GB RAM) was swapping models in and out of memory; the measured latencies are in the table below.
+
+Run it yourself: `python -m app.gradio_app`, then open http://127.0.0.1:7860.
+
 ## Results
 
 | Model | Params | English accuracy (Banking77 test, 3,080) | Hinglish accuracy (held-out, 231) | English kept at the 97% target | Latency p50 (CPU, 1 msg) |
